@@ -30,6 +30,6 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, interview-demo-2');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Welcome to interview-demo-2!');
   });
 });

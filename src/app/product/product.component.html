@@ -1,0 +1,20 @@
+<div class="container-fluid ">
+    <p>product works!</p>
+    <input 
+  type="text" 
+  [formControl]="searchInput" 
+  placeholder="Search products..."
+/>
+
+<ul *ngIf="searchResults$ | async as results">
+  <li *ngFor="let product of productList">
+    {{ 'ad' | myCustom }} - {{ product.price | currency }}
+  </li>
+</ul>
+
+
+<div> 
+    <p> Get Posts and Reciepe Data</p>
+    <button (click)="getPostsAndRecData()"> getPostsAndRecData </button>
+</div>
+</div>

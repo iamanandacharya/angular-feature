@@ -1,0 +1,83 @@
+<div class="container-fluid ">
+    <button (click)="logout()">Logout</button>
+   
+    <div class="text-center">
+        <h3 class="text-center">Add Task</h3>
+    </div>
+    <form [formGroup]="taskForm" (ngSubmit)="createTask()">
+        <div class="mb-3">
+        <label class="form-label" for="task">Task Name</label>
+        <input class="form-control" type="text" formControlName="task">
+        <div style="color: red;" *ngIf="taskForm.get('task')?.invalid && taskForm.get('task')?.touched">
+            <div *ngIf="taskForm.get('task')?.errors?.['required']">
+                Task is required
+            </div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="description">Description</label>
+        <input class="form-control" type="text" formControlName="description">
+        <div style="color: red;" *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
+            <div *ngIf="taskForm.get('description')?.errors?.['required']">
+                Description is required
+            </div>
+        </div>
+        </div>
+        <div class="mb-3">
+        <label class="form-label" for="priority">Priority</label>
+        <input class="form-control" type="text" formControlName="priority">
+        <div style="color: red;" *ngIf="taskForm.get('priority')?.invalid && taskForm.get('priority')?.touched"> 
+                <div *ngIf="taskForm.get('priority')?.errors?.['required']">
+                    Priority is required
+                </div>
+        </div>
+        </div>
+        <button (click)="resetTask()">Reset Task</button>
+        <button  type="submit">Create Task</button>
+        <div>
+            <h2>List of Tasks</h2>
+            <div *ngFor="let task of taskList; let i = index">
+                <p>TaskName:  {{task.task}}, 
+                    Description - {{task.description}}, 
+                    Priority- {{task.priority}} </p>
+                    <button (click)="deleteTask(task)">Delete Task</button>
+                    <button (click)="editTask(i)">Edit Task</button> 
+            </div>
+        </div>
+    </form>
+    <div>
+        <label for="number1">caluculate number</label>
+        <input type="number" [(ngModel)]="number1" /> 
+        <input type="number" [(ngModel)]="number2" />
+        <button (click)="addNumber(number1, number2)">Add Number</button>
+        <p>Result is {{result}} </p>
+
+    </div>
+
+    <h2>Shopping Cart</h2>
+    <ul *ngFor="let item of cartItems$ | async">
+      <li>
+        {{ item.name }} - ${{ item.price }} x {{ item.quantity }}
+        <button (click)="removeItem(item.id)">Remove</button>
+      </li>
+    </ul>
+    <p>Total: ${{ total$ | async }}</p>
+    <button (click)="addItem()">Add Item</button>
+    <button (click)="clearCart()">Clear Cart</button>
+    <button (click)="placeOrder()">Place Order</button>
+    <button (click)="gotoProdcut()">Prodcut</button>
+
+    <div *ngIf="loading$ | async">Loading...</div>
+    <div *ngIf="error$ | async">{{ error$ | async }}</div>
+
+    <div> 
+        <p> Life Cycle DEmo</p>
+        <button (click)="lifeCycleDemo()"> getPostsAndRecData </button>
+    </div>
+
+
+    <!-- <div *ngFor="let item of prodctArray"> 
+
+    </div> -->
+
+</div>
