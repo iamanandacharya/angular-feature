@@ -11,7 +11,7 @@ const routes: Routes = [
   {
     path: 'home',
     loadChildren: () => import('./home/home.module').then(m => m.HomeModule),
-    canActivate: [AuthGuard]
+
   },
   {
     path: 'login',
@@ -29,6 +29,11 @@ const routes: Routes = [
   {
     path: 'life-cycle',
     loadChildren: () => import('./lifecycle-demo/lifecycle-demo.module').then(m => m.LifecycleDemoModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'js-coding',
+    loadChildren: () => import('./js-coding/js-coding.module').then(m => m.JsCodingModule),
     canActivate: [AuthGuard]
   }
 ];

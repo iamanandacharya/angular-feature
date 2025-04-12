@@ -4,7 +4,8 @@ import { ProductComponent } from './product.component';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MyCustomPipe } from '../my-custom.pipe';
-
+// import { ButtonModule } from 'primeng/button';
+// import { PaginatorModule } from 'primeng/paginator';
 const routes: Routes = [
   {
     path: '',
@@ -18,7 +19,9 @@ const routes: Routes = [
     CommonModule,
     RouterModule.forChild(routes),
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    // ButtonModule,
+    // PaginatorModule
   ],
   exports: [ProductComponent, MyCustomPipe]
 })

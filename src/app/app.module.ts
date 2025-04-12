@@ -16,6 +16,10 @@ import { HighlightDirective } from './directives/highlight.directive';
 import { MyCustomPipe } from './my-custom.pipe';
 import { ProductLitComponent } from './product-lit/product-lit.component';
 import { DataChildComponent } from './product-lit/data-child/data-child.component';
+import { JsCodingComponent } from './js-coding/js-coding.component';
+// import { InputTextModule } from 'primeng/inputtext';
+
+// import { ButtonModule } from 'primeng/button';
 @NgModule({
   declarations: [
     AppComponent,
@@ -27,6 +31,8 @@ import { DataChildComponent } from './product-lit/data-child/data-child.componen
     BrowserModule,
     AppRoutingModule,
     StoreModule.forRoot({ cart: cartReducer }),
+    // InputTextModule,
+    // ButtonModule
     // StoreDevtoolsModule.instrument({
     //   maxAge: 25,
     //   logOnly: environment.production,

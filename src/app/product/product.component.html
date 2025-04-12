@@ -1,20 +1,95 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<br>
 <div class="container-fluid ">
-    <p>product works!</p>
-    <input 
-  type="text" 
-  [formControl]="searchInput" 
-  placeholder="Search productss..."
-/>
+  <div class="row ">
+    <div class="col col-3 d-flex ">
+      <div class="flex-grow-1">
+        <input [(ngModel)]="searchProductPrice" type="number" (input)="onSearchProductName()"
+          placeholder="Search Product Price" class="form-control" type="text" aria-label="readonly input example">
+      </div>
 
-<ul *ngIf="searchResults$ | async as results">
-  <li *ngFor="let product of productList">
-    {{ 'ad' | myCustom }} - {{ product.price | currency }}
-  </li>
-</ul>
+    </div>
+    <div class="col col-3 d-flex">
+      <div class="flex-grow-1">
+        <select class="form-select" [(ngModel)]="selectCategory" (change)="onSearchProductName()"
+          aria-label="Default select example">
+          <option value="" selected>All Category</option>
+          <option *ngFor="let category of categories" [value]="category" selected>{{ category }}</option>
+
+        </select>
+      </div>
 
 
-<div> 
+    </div>
+    <div class="col col-3 d-flex">
+      <div class="flex-grow-1">
+        <input [(ngModel)]="searchProductText" (input)="onSearchProductName()" placeholder="Search Product Name"
+          class="form-control" type="text" aria-label="readonly input example">
+      </div>
+    </div>
+    <div class="col col-3 d-flex align-e-d-buttons">
+      <div class="flex-grow-1">
+        <button class="btn btn-secondary" (click)="onSearchProductName()">Search</button> &nbsp;
+        <button class="btn btn-secondary" (click)="onResetProductName()">Reset</button>
+      </div>
+    </div>
+  </div>
+<br>
+
+
+  <ul *ngIf="filteredProducts.length" class="list-group">
+
+    <!--d-flex is a Bootstrap utility class that sets the display property of an element to flex.
+       align-items-center: Vertically aligns the items within the li element to the center, ensuring that the text and buttons are aligned vertically.
+       jjustify-content-between: Distributes the available space evenly between the product information (title, price, category) and the buttons. This pushes the buttons to the right.  -->
+    <!-- The d-flex on the li element makes it a flex container.
+    The justify-content-between class tells the flex container to distribute the available space between its children.
+    The first child (<div> containing product information) is pushed to the left, and the second child (<div> containing buttons) is pushed to the right.
+    The align-items-center class ensures that the text and buttons are vertically aligned in the center of the li element. -->
+
+    <li class="list-group-item d-flex justify-content-between align-items-center"
+      *ngFor="let product of filteredProducts;  let i = index">
+      <div>{{ product.title }} - {{ product.price | currency }} - {{ product.category }}</div>
+      <div>
+        <button class="btn btn-secondary" (click)="onEditProductName(product, i)">Edit</button> &nbsp;&nbsp;
+        <button class="btn btn-secondary" (click)="onDeleteProductName(product, i)">Delete</button>
+      </div>
+    </li>
+  </ul>
+
+  <div *ngIf="!filteredProducts.length">
+    No Product Found
+  </div>
+
+
+  <!-- <div>
     <p> Get Posts and Reciepe Data</p>
     <button (click)="getPostsAndRecData()"> getPostsAndRecData </button>
-</div>
+  </div> -->
+
+
+
 </div>

@@ -30,6 +30,7 @@ export class HomeComponent implements OnInit {
   public taskList: any[] = [];
   number1: number = 0;
   number2: number = 0;
+
   result: number = 0;
   constructor(private store: Store, private http: HttpClient, private route: Router) {
     this.cartItems$ = this.store.select(selectCartItems);
@@ -44,6 +45,12 @@ export class HomeComponent implements OnInit {
       priority: new FormControl('', [Validators.required, Validators.minLength(3)])
     })
   }
+
+  gotoJSCOde() {
+    this.route.navigate(['js-coding']);
+
+  }
+
   ngOnInit() {
     this.prodctArray = ['eime', 'ealent', 'eake', 'tat'];
     this.takeArrayString();
@@ -149,4 +156,7 @@ export class HomeComponent implements OnInit {
   //   }
   // };
   // this.router.navigate(['v1/message-thread'], navigationExtras);
+
+
+
 }

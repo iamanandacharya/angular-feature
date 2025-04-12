@@ -24,5 +24,8 @@ export class ProductService {
     const postsData = this.http.get('https://dummyjson.com/posts');
 
     return forkJoin({recipe: recipesData, posts: postsData});
+  } 
+  editProduct(id: any) {
+
   }
 }
