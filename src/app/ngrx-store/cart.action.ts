@@ -59,12 +59,16 @@
 
 // Why?
 
-// Reducers must be pure functions. This means they cannot have side effects (e.g., making API calls, interacting with local storage). Effects are where you handle these side effects.   
-// When you click "Place order," you need to send the order to a server. Effects listen for the "Place order" action and then make the HTTP request. Once the request is complete, they dispatch a new action (e.g., "Order placed successfully") to update the store.
+// Reducers must be pure functions. This means they cannot have side effects (e.g., making API calls, interacting with local storage).
+//  Effects are where you handle these side effects.   
+// When you click "Place order," you need to send the order to a server. Effects listen for the "Place order" action and 
+// then make the HTTP request. Once the request is complete, 
+// they dispatch a new action (e.g., "Order placed successfully") to update the store.
 // Effects keep side effects out of the components, and out of the reducers. This keeps components, and reducers pure, and testable.
 // Simplified:
 
-// Effects are the "communication and external tasks" department. They handle all the interactions with the outside world, like talking to the server.   
+// Effects are the "communication and external tasks" department. 
+// They handle all the interactions with the outside world, like talking to the server.   
 // In essence:
 
 // Reducers ensure that state changes are predictable and controlled.   
