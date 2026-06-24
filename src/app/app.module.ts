@@ -6,11 +6,12 @@ import { AppComponent } from './app.component';
 import { CartService } from './services/cart.service';
 import { StoreModule } from '@ngrx/store';
 import { cartReducer } from './ngrx-store/cart.reducer';
-import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi, withInterceptors } from '@angular/common/http';
 // import { environment } from '../environments/environment';
 import { ProductComponent } from './product/product.component';
 import { ProductService } from './services/product.service';
 import { AuthInterceptorService } from './interceptors/auth-interceptor.service';
+import { authInterceptor } from './interceptors/auth.interceptor';
 import { LifecycleDemoComponent } from './lifecycle-demo/lifecycle-demo.component';
 import { HighlightDirective } from './directives/highlight.directive';
 import { MyCustomPipe } from './my-custom.pipe';
@@ -57,12 +58,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
   providers: [
     CartService,
     ProductService,
-    provideHttpClient(),
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptorService,
-      multi: true // You can have multiple interceptors
-    },
+    provideHttpClient(withInterceptors([authInterceptor])),
     // provideAnimationsAsync(),
     // providePrimeNG({
     //     theme: {

@@ -28,7 +28,7 @@
     <div class="col col-3 d-flex ">
       <div class="flex-grow-1">
         <input [(ngModel)]="searchProductPrice" type="number" (input)="onSearchProductName()"
-          placeholder="Search Product Price" class="form-control" type="text" aria-label="readonly input example">
+          placeholder="Search Product Price" class="form-control" aria-label="readonly input example">
       </div>
 
     </div>
@@ -37,7 +37,7 @@
         <select class="form-select" [(ngModel)]="selectCategory" (change)="onSearchProductName()"
           aria-label="Default select example">
           <option value="" selected>All Category</option>
-          <option *ngFor="let category of categories" [value]="category" selected>{{ category }}</option>
+          <option *ngFor="let category of categories()" [value]="category">{{ category }}</option>
 
         </select>
       </div>
@@ -46,8 +46,8 @@
     </div>
     <div class="col col-3 d-flex">
       <div class="flex-grow-1">
-        <input [(ngModel)]="searchProductText" (input)="onSearchProductName()" placeholder="Search Product Name"
-          class="form-control" type="text" aria-label="readonly input example">
+        <input [formControl]="searchInput" placeholder="Search Product Name"
+          class="form-control" type="text" aria-label="Search Product Name">
       </div>
     </div>
     <div class="col col-3 d-flex align-e-d-buttons">
@@ -60,7 +60,7 @@
 <br>
 
 
-  <ul *ngIf="filteredProducts.length" class="list-group">
+  <ul *ngIf="filteredProducts().length" class="list-group">
 
     <!--d-flex is a Bootstrap utility class that sets the display property of an element to flex.
        align-items-center: Vertically aligns the items within the li element to the center, ensuring that the text and buttons are aligned vertically.
@@ -71,7 +71,7 @@
     The align-items-center class ensures that the text and buttons are vertically aligned in the center of the li element. -->
 
     <li class="list-group-item d-flex justify-content-between align-items-center"
-      *ngFor="let product of filteredProducts;  let i = index">
+      *ngFor="let product of filteredProducts(); let i = index">
       <div>{{ product.title }} - {{ product.price | currency }} - {{ product.category }}</div>
       <div>
         <button class="btn btn-secondary" (click)="onEditProductName(product, i)">Edit</button> &nbsp;&nbsp;
@@ -80,7 +80,7 @@
     </li>
   </ul>
 
-  <div *ngIf="!filteredProducts.length">
+  <div *ngIf="!filteredProducts().length">
     No Product Found
   </div>
 

@@ -14,7 +14,7 @@ const routes: Routes = [
 ]
 
 @NgModule({
-  declarations: [ProductComponent, MyCustomPipe],
+  declarations: [MyCustomPipe],
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
@@ -23,6 +23,6 @@ const routes: Routes = [
     // ButtonModule,
     // PaginatorModule
   ],
-  exports: [ProductComponent, MyCustomPipe]
+  exports: [MyCustomPipe]
 })
 export class ProductModule { }
